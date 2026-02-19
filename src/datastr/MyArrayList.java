@@ -34,14 +34,15 @@ public class MyArrayList {
 	}
 	
 	public void resize() {
-		if (size < 100) size = size * 2;
-		else size = (int) (size * 1.5);
+		int newSize = (elementCount < 100) ? (size * 2) : (int)(size * 1.5);
 		
-		char[] newList = new char[size];
-		for (int i = 0; i < list.length; i++) {
+		char[] newList = new char[newSize];
+		for (int i = 0; i < size; i++) {
 			newList[i] = list[i];
 		}
 		
 		list = newList;
+		size = newSize;
+		System.gc();
 	}
 }
